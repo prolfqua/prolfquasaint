@@ -2,9 +2,8 @@
 
 ## prolfquasaint 0.99.0
 
-- `data_IonstarProtein_subsetNorm` carries a configuration built with
-  prolfqua 1.9.11, without the removed `ident_q_value`; its data is
-  unchanged.
+- Withdrawn: the configuration of `data_IonstarProtein_subsetNorm` uses
+  `ident_q_value` again, matching prolfqua main.
 
 - [`copy_SAINT_express()`](https://prolfqua.github.io/prolfquasaint/reference/copy_SAINT_express.md)
   copies the report template with its own helper instead of
