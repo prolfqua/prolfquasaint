@@ -25,4 +25,3 @@
 ^.*\.BiocCheck$
 ^AGENTS\.md$
 ^CLAUDE\.md$
-^data-raw$
