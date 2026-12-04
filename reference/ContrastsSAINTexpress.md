@@ -8,7 +8,8 @@ An R6 class generator.
 
 ## See also
 
-[`summary_ropeca_median_p_scaled`](https://fgcz.github.io/prolfqua/reference/summary_ropeca_median_p_scaled.html)
+the ROPECA summary in prolfqua (\`build_contrast_analysis(method =
+"ropeca_nested")\`)
 
 Other modelling:
 [`ContrastsSAINTFacade`](https://prolfqua.github.io/prolfquasaint/reference/ContrastsSAINTFacade.md)

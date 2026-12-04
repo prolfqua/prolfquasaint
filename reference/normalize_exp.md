@@ -20,7 +20,8 @@ normalize_exp(lfqdataProt, normalization = c("vsn", "robscale", "none"))
 
 ## Value
 
-This function now errors and points users to prolfquapp.
+This function now errors and points users to
+prolfqua::transform_lfqdata().
 
 ## Examples
 

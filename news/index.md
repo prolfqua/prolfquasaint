@@ -2,14 +2,25 @@
 
 ## prolfquasaint 0.99.0
 
+- Requires prolfqua \>= 1.10.0.
+  [`transform_force()`](https://prolfqua.github.io/prolfquasaint/reference/transform_force.md)
+  uses
+  [`prolfqua::transform_response()`](https://fgcz.github.io/prolfqua/reference/transform_response.html);
+  the SAINTexpress report scripts log2-transform with
+  [`prolfqua::transform_lfqdata()`](https://fgcz.github.io/prolfqua/reference/transform_lfqdata.html).
+
+- New exported
+  [`get_uniprot_id_from_fasta_header()`](https://prolfqua.github.io/prolfquasaint/reference/get_uniprot_id_from_fasta_header.md),
+  used by the SAINTexpress report script; prolfqua 1.10.0 removed its
+  copy.
+
 - Withdrawn: the configuration of `data_IonstarProtein_subsetNorm` uses
   `ident_q_value` again, matching prolfqua main.
 
 - [`copy_SAINT_express()`](https://prolfqua.github.io/prolfquasaint/reference/copy_SAINT_express.md)
   copies the report template with its own helper instead of
-  [`prolfqua::script_copy_helper_vec()`](https://fgcz.github.io/prolfqua/reference/script_copy_helper_vec.html),
-  which prolfqua 1.9.5 deprecates; it no longer prints a message per
-  copied file.
+  `prolfqua::script_copy_helper_vec()`, which prolfqua 1.9.5 deprecates;
+  it no longer prints a message per copied file.
 
 - The SAINTexpress report counts proteins from the first column of
   `hierarchy_counts()`, and the `MissingInformation` sheet comes without

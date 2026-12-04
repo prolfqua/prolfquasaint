@@ -16,6 +16,8 @@
   : find DIANN files
 - [`get_params_Bfabric()`](https://prolfqua.github.io/prolfquasaint/reference/get_params_Bfabric.md)
   : get params from bfabric executable
+- [`get_uniprot_id_from_fasta_header()`](https://prolfqua.github.io/prolfquasaint/reference/get_uniprot_id_from_fasta_header.md)
+  : Extract UniProt accessions from FASTA headers
 - [`normalize_exp()`](https://prolfqua.github.io/prolfquasaint/reference/normalize_exp.md)
   : normalize and then exponentiate data.
 - [`read_DIANN_output()`](https://prolfqua.github.io/prolfquasaint/reference/read_DIANN_output.md)

@@ -204,17 +204,17 @@ sessionInfo()
 #>  [7] compiler_4.6.2        tidyselect_1.2.1      Rcpp_1.1.2           
 #> [10] parallel_4.6.2        tidyr_1.3.2           saintexpressbin_0.0.1
 #> [13] scales_1.4.0          yaml_2.3.12           fastmap_1.2.0        
-#> [16] statmod_1.5.2         readr_2.2.0           ggplot2_4.0.4        
+#> [16] statmod_1.5.2         readr_2.2.0           ggplot2_4.0.5        
 #> [19] R6_2.6.1              labeling_0.4.3        generics_0.1.4       
 #> [22] knitr_1.52            MASS_7.3-66           ggrepel_0.9.8        
 #> [25] tibble_3.3.1          SAINTexpress_1.0.0    tzdb_0.5.0           
 #> [28] pillar_1.11.1         RColorBrewer_1.1-3    rlang_1.3.0          
-#> [31] prolfquasaint_0.99.0  xfun_0.62             S7_1.0.0             
-#> [34] bit64_4.8.6           otel_0.3.0            prolfqua_1.9.10      
+#> [31] prolfquasaint_0.99.0  xfun_0.63             S7_1.0.0             
+#> [34] bit64_4.8.6           otel_0.3.0            prolfqua_1.10.0      
 #> [37] cli_3.6.6             withr_3.0.3           magrittr_2.0.5       
 #> [40] digest_0.6.39         grid_4.6.2            vroom_1.7.1          
 #> [43] hms_1.1.4             lifecycle_1.0.5       vctrs_0.7.3          
 #> [46] evaluate_1.0.5        glue_1.8.1            farver_2.1.2         
-#> [49] purrr_1.2.2           rmarkdown_2.32        tools_4.6.2          
+#> [49] rmarkdown_2.32        purrr_1.2.2           tools_4.6.2          
 #> [52] pkgconfig_2.0.3       htmltools_0.5.9
 ```

@@ -27,6 +27,6 @@ and is left out.
 
 ``` r
 copy_SAINT_express(workdir = tempdir(), run_script = FALSE)
-#> [1] "/tmp/RtmpIVvnYY/bibliography.bib"               
-#> [2] "/tmp/RtmpIVvnYY/SaintExpressReportMsFragger.Rmd"
+#> [1] "/tmp/RtmpzRyJ2v/bibliography.bib"               
+#> [2] "/tmp/RtmpzRyJ2v/SaintExpressReportMsFragger.Rmd"
 ```

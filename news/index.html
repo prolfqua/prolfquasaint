@@ -38,8 +38,10 @@
 
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.99.0" id="prolfquasaint-0990">prolfquasaint 0.99.0<a class="anchor" aria-label="anchor" href="#prolfquasaint-0990"></a></h2>
-<ul><li><p>Withdrawn: the configuration of <code>data_IonstarProtein_subsetNorm</code> uses <code>ident_q_value</code> again, matching prolfqua main.</p></li>
-<li><p><code><a href="../reference/copy_SAINT_express.html">copy_SAINT_express()</a></code> copies the report template with its own helper instead of <code><a href="https://fgcz.github.io/prolfqua/reference/script_copy_helper_vec.html" class="external-link">prolfqua::script_copy_helper_vec()</a></code>, which prolfqua 1.9.5 deprecates; it no longer prints a message per copied file.</p></li>
+<ul><li><p>Requires prolfqua &gt;= 1.10.0. <code><a href="../reference/transform_force.html">transform_force()</a></code> uses <code><a href="https://fgcz.github.io/prolfqua/reference/transform_response.html" class="external-link">prolfqua::transform_response()</a></code>; the SAINTexpress report scripts log2-transform with <code><a href="https://fgcz.github.io/prolfqua/reference/transform_lfqdata.html" class="external-link">prolfqua::transform_lfqdata()</a></code>.</p></li>
+<li><p>New exported <code><a href="../reference/get_uniprot_id_from_fasta_header.html">get_uniprot_id_from_fasta_header()</a></code>, used by the SAINTexpress report script; prolfqua 1.10.0 removed its copy.</p></li>
+<li><p>Withdrawn: the configuration of <code>data_IonstarProtein_subsetNorm</code> uses <code>ident_q_value</code> again, matching prolfqua main.</p></li>
+<li><p><code><a href="../reference/copy_SAINT_express.html">copy_SAINT_express()</a></code> copies the report template with its own helper instead of <code>prolfqua::script_copy_helper_vec()</code>, which prolfqua 1.9.5 deprecates; it no longer prints a message per copied file.</p></li>
 <li><p>The SAINTexpress report counts proteins from the first column of <code>hierarchy_counts()</code>, and the <code>MissingInformation</code> sheet comes without the <code>isotopeLabel</code> column; prolfqua 1.9.5 is label-free only.</p></li>
 <li><p>Requires prolfqua &gt;= 1.9.5 and uses its renamed simulator argument <code>n_proteins</code>.</p></li>
 <li><p>SAINT plots give histogram bins as <code>breaks</code>, the name prolfqua 1.9.2 uses for a <code>ContrastsPlotter</code> histogram spec (it was <code>xlim</code>); requires prolfqua &gt;= 1.9.2.</p></li>
