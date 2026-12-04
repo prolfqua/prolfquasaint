@@ -12,7 +12,7 @@ normalize_exp(lfqdataProt, normalization = c("vsn", "robscale", "none"))
 \item{normalization}{normalization method: "vsn", "robscale", or "none"}
 }
 \value{
-This function now errors and points users to prolfquapp.
+This function now errors and points users to prolfqua::transform_lfqdata().
 }
 \description{
 normalize and then exponentiate data.

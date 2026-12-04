@@ -170,8 +170,7 @@ sig <- resContrasts |>
   )
 
 # Transform data for PCA visualization etc
-tt <- lfqdata$get_Transformer()$log2()
-lfqdata_transformed <- tt$lfq
+lfqdata_transformed <- prolfqua::transform_lfqdata(lfqdata, "log2")
 
 REPORTDATA$pups <- prolfqua::upset_interaction_missing_stats(
   lfqdataProt$data,

@@ -15,11 +15,12 @@ Encoding: UTF-8
 Imports:
     dplyr,
     logger,
-    prolfqua (>= 1.9.5),
+    prolfqua (>= 1.10.0),
     purrr,
     rlang,
     SAINTexpress,
-    stringr
+    stringr,
+    tidyr
 Suggests:
     covr,
     cyclocomp,

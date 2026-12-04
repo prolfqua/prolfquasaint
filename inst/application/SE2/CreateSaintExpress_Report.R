@@ -172,8 +172,7 @@ sig <- resContrasts |>
 
 
 # Transform data for PCA visualization etc
-tt <- lfqdata$get_Transformer()$log2()
-lfqdata_transformed <- tt$lfq
+lfqdata_transformed <- prolfqua::transform_lfqdata(lfqdata, "log2")
 
 REPORTDATA$pups <- prolfqua::upset_interaction_missing_stats(
   lfqdata$data,
@@ -197,7 +196,7 @@ REPORTDATA$sig <- sig
 REPORTDATA$resContrasts <- resContrasts
 REPORTDATA$prot_annot <- prot_annot
 
-tmp <- prolfqua::get_uniprot_id_from_fasta_header(
+tmp <- prolfquasaint::get_uniprot_id_from_fasta_header(
   REPORTDATA$pups$data,
   "protein_Id"
 )
@@ -212,7 +211,7 @@ write.table(
 sigg <- sig |> dplyr::group_by(Bait) |> tidyr::nest()
 if (nrow(sigg) > 0) {
   for (i in seq_len(nrow(sigg))) {
-    tmp <- prolfqua::get_uniprot_id_from_fasta_header(sigg$data[[i]], "Prey")
+    tmp <- prolfquasaint::get_uniprot_id_from_fasta_header(sigg$data[[i]], "Prey")
     filename <- paste0("ORA_Bait_", sigg$Bait[i], ".txt")
     write.table(
       data.frame(tmp$UniprotID),
@@ -231,7 +230,7 @@ if (nrow(resContr) > 0) {
     tmp$firstID <- sapply(tmp$Prey, function(x) {
       strsplit(x, ";")[[1]][1]
     })
-    tmp <- prolfqua::get_uniprot_id_from_fasta_header(tmp, idcolumn = "firstID")
+    tmp <- prolfquasaint::get_uniprot_id_from_fasta_header(tmp, idcolumn = "firstID")
     filename <- paste0("Bait_", resContr$Bait[i], ".rnk")
     write.table(
       data.frame(tmp$UniprotID, tmp$log2_EFCs),

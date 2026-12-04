@@ -81,7 +81,7 @@ get_params_Bfabric <- function(yml) {
 #' normalize and then exponentiate data.
 #' @param lfqdataProt an LFQData object
 #' @param normalization normalization method: "vsn", "robscale", or "none"
-#' @return This function now errors and points users to prolfquapp.
+#' @return This function now errors and points users to prolfqua::transform_lfqdata().
 #' @export
 #' @examples
 #' try(normalize_exp(NULL, normalization = "none"), silent = TRUE)
@@ -92,8 +92,8 @@ normalize_exp <- function(
   normalization <- match.arg(normalization)
   stop(
     "normalize_exp() moved out of prolfquasaint because LFQData normalization ",
-    "belongs to the prolfquapp report facade. Use prolfquapp::transform_lfqdata() ",
-    "in prolfquapp before calling prolfquasaint::protein_2localSaint().",
+    "belongs to prolfqua. Use prolfqua::transform_lfqdata() ",
+    "before calling prolfquasaint::protein_2localSaint().",
     call. = FALSE
   )
 }
@@ -113,16 +113,10 @@ transform_force <- function(
 ) {
   transformation <- match.arg(transformation)
   if (transformation == "sqrt") {
-    tr <- lfqdataProt$get_Transformer()
-    tr$intensity_array(sqrt, force = TRUE)
-    tr$lfq$config$is_response_transformed <- FALSE
-    lfqdataProt <- tr$lfq
+    lfqdataProt <- prolfqua::transform_response(lfqdataProt, sqrt, transformed = FALSE)
   } else if (transformation == "log2") {
-    tr <- lfqdataProt$get_Transformer()
-    tr$intensity_array(log2, force = TRUE)
-    tr$lfq$config$is_response_transformed <- FALSE
-    lfqdataProt <- tr$lfq
-  } else {}
+    lfqdataProt <- prolfqua::transform_response(lfqdataProt, log2, transformed = FALSE)
+  }
   return(lfqdataProt)
 }
 
@@ -156,4 +150,45 @@ get_files_DIANN <- function(path) {
   }
 
   return(list(reporttsv = diann.path, fasta = fasta.files))
+}
+
+#' Extract UniProt accessions from FASTA headers
+#'
+#' Parses UniProt FASTA headers such as `sp|P12345|PROT1_HUMAN` in `idcolumn` and adds the accession as the
+#' column `UniprotID`; identifiers that are not FASTA headers get `NA`.
+#' @param df data.frame
+#' @param idcolumn column with the FASTA headers
+#' @return `df` with the column `UniprotID`
+#' @export
+#' @examples
+#' df <- data.frame(protein_Id = c("sp|P12345|PROT1_HUMAN", "tr|A0A0A0|PROT3_HUMAN", "NOFASTA_ID"))
+#' get_uniprot_id_from_fasta_header(df)
+get_uniprot_id_from_fasta_header <- function(df, idcolumn = "protein_Id") {
+  map <- df |>
+    dplyr::select(dplyr::all_of(idcolumn)) |>
+    dplyr::distinct() |>
+    dplyr::filter(grepl(pattern = "^[a-z_]{2,7}\\|", .data[[idcolumn]])) |>
+    tidyr::separate_wider_delim(
+      dplyr::all_of(idcolumn),
+      delim = "_",
+      names = c("begin", "end"),
+      too_few = "align_start",
+      too_many = "drop",
+      cols_remove = FALSE
+    ) |>
+    tidyr::separate_wider_delim(
+      "begin",
+      delim = "|",
+      names = c("prefix", "UniprotID", "Symbol"),
+      too_few = "align_start",
+      too_many = "drop"
+    ) |>
+    dplyr::select(dplyr::all_of(c(idcolumn, "UniprotID")))
+  if (nrow(map) > 0) {
+    res <- dplyr::right_join(map, df, by = idcolumn, relationship = "one-to-many")
+  } else {
+    warning("No SwissProt (sp) or TrEMBL (tr) IDs were extracted.")
+    res <- df
+  }
+  res
 }
