@@ -2,7 +2,7 @@
 
 ## prolfquasaint 0.99.0
 
-- Requires prolfqua \>= 1.10.0.
+- Requires prolfqua \>= 1.99.0.
   [`transform_force()`](https://prolfqua.github.io/prolfquasaint/reference/transform_force.md)
   uses
   [`prolfqua::transform_response()`](https://fgcz.github.io/prolfqua/reference/transform_response.html);
@@ -11,7 +11,7 @@
 
 - New exported
   [`get_uniprot_id_from_fasta_header()`](https://prolfqua.github.io/prolfquasaint/reference/get_uniprot_id_from_fasta_header.md),
-  used by the SAINTexpress report script; prolfqua 1.10.0 removed its
+  used by the SAINTexpress report script; prolfqua 1.99.0 removed its
   copy.
 
 - Withdrawn: the configuration of `data_IonstarProtein_subsetNorm` uses
