@@ -12,7 +12,8 @@
       class = "ContrastsSAINTFacade",
       needs = "aggregated",
       package = "prolfquasaint",
-      needs_saint_annotation = TRUE
+      needs_saint_annotation = TRUE,
+      needs_log = FALSE
     )
   }
   invisible()

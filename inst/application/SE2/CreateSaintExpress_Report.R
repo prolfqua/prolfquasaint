@@ -181,7 +181,7 @@ REPORTDATA$pups <- prolfqua::upset_interaction_missing_stats(
 )
 RESULTS$InputData <- lfqdata$to_wide()$data
 
-gs <- lfqdata$get_Summariser()
+gs <- lfqdata$get_summariser()
 RESULTS$MissingInformation <- gs$interaction_missing_stats()$data
 RESULTS$listFile <- NULL
 writexl::write_xlsx(

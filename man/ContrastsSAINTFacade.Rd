@@ -61,7 +61,7 @@ mapped back to}
   \itemize{
     \item \href{#method-ContrastsSAINTFacade-initialize}{\code{ContrastsSAINTFacade$new()}}
     \item \href{#method-ContrastsSAINTFacade-get_contrasts}{\code{ContrastsSAINTFacade$get_contrasts()}}
-    \item \href{#method-ContrastsSAINTFacade-get_Plotter}{\code{ContrastsSAINTFacade$get_Plotter()}}
+    \item \href{#method-ContrastsSAINTFacade-get_plotter}{\code{ContrastsSAINTFacade$get_plotter()}}
     \item \href{#method-ContrastsSAINTFacade-to_wide}{\code{ContrastsSAINTFacade$to_wide()}}
     \item \href{#method-ContrastsSAINTFacade-get_missing}{\code{ContrastsSAINTFacade$get_missing()}}
     \item \href{#method-ContrastsSAINTFacade-get_ora}{\code{ContrastsSAINTFacade$get_ora()}}
@@ -70,11 +70,12 @@ mapped back to}
     \item \href{#method-ContrastsSAINTFacade-clone}{\code{ContrastsSAINTFacade$clone()}}
   }
 }
-\if{html}{\out{<details open><summary>Inherited methods</summary>
+\if{html}{\out{<details><summary>Inherited methods</summary>
 <ul>
   <li><span class="pkg-link" data-pkg="prolfqua" data-topic="ContrastsInterface" data-id="column_description"><a href='../../prolfqua/html/ContrastsInterface.html#method-ContrastsInterface-column_description'><code>prolfqua::ContrastsInterface$column_description()</code></a></span></li>
   <li><span class="pkg-link" data-pkg="prolfqua" data-topic="ContrastsInterface" data-id="contrast_summary_table"><a href='../../prolfqua/html/ContrastsInterface.html#method-ContrastsInterface-contrast_summary_table'><code>prolfqua::ContrastsInterface$contrast_summary_table()</code></a></span></li>
   <li><span class="pkg-link" data-pkg="prolfqua" data-topic="ContrastsInterface" data-id="filter_significant"><a href='../../prolfqua/html/ContrastsInterface.html#method-ContrastsInterface-filter_significant'><code>prolfqua::ContrastsInterface$filter_significant()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="prolfqua" data-topic="ContrastsInterface" data-id="get_Plotter"><a href='../../prolfqua/html/ContrastsInterface.html#method-ContrastsInterface-get_Plotter'><code>prolfqua::ContrastsInterface$get_Plotter()</code></a></span></li>
   <li><span class="pkg-link" data-pkg="prolfqua" data-topic="ContrastsInterface" data-id="get_config"><a href='../../prolfqua/html/ContrastsInterface.html#method-ContrastsInterface-get_config'><code>prolfqua::ContrastsInterface$get_config()</code></a></span></li>
   <li><span class="pkg-link" data-pkg="prolfqua" data-topic="ContrastsInterface" data-id="get_contrast_sides"><a href='../../prolfqua/html/ContrastsInterface.html#method-ContrastsInterface-get_contrast_sides'><code>prolfqua::ContrastsInterface$get_contrast_sides()</code></a></span></li>
 </ul>
@@ -138,19 +139,19 @@ or whatever \code{\link{runSaint}} accepts.}
 }
 
 \if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-ContrastsSAINTFacade-get_Plotter"></a>}}
-\if{latex}{\out{\hypertarget{method-ContrastsSAINTFacade-get_Plotter}{}}}
-\subsection{\code{ContrastsSAINTFacade$get_Plotter()}}{
+\if{html}{\out{<a id="method-ContrastsSAINTFacade-get_plotter"></a>}}
+\if{latex}{\out{\hypertarget{method-ContrastsSAINTFacade-get_plotter}{}}}
+\subsection{\code{ContrastsSAINTFacade$get_plotter()}}{
   plotter for SAINT contrasts (delegates)
   \subsection{Usage}{
     \if{html}{\out{<div class="r">}}
-    \preformatted{ContrastsSAINTFacade$get_Plotter(...)}
+    \preformatted{ContrastsSAINTFacade$get_plotter(...)}
     \if{html}{\out{</div>}}
   }
   \subsection{Arguments}{
     \if{html}{\out{<div class="arguments">}}
     \describe{
-      \item{\code{...}}{passed to \code{ContrastsSAINTexpress$get_Plotter}}
+      \item{\code{...}}{passed to \code{ContrastsSAINTexpress$get_plotter}}
     }
     \if{html}{\out{</div>}}
   }

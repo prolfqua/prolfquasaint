@@ -11,7 +11,7 @@ test_that("ContrastsSAINTexpress provides rank and ORA input tables", {
 
   contrasts <- ContrastsSAINTexpress$new(saint_list)
 
-  plotter <- contrasts$get_Plotter()
+  plotter <- contrasts$get_plotter()
   volcano <- plotter$volcano()
   expect_named(volcano, "FDR")
   expect_s3_class(volcano$FDR, "ggplot")

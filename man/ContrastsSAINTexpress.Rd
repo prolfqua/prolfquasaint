@@ -16,7 +16,7 @@ stopifnot(dim(cse$to_wide()) == c(64,13))
 cse$get_contrast_sides()
 stopifnot(dim(cse$get_contrasts()) == c(236,8))
 cse$get_linfct()
-pl <- cse$get_Plotter()
+pl <- cse$get_plotter()
 stopifnot(c("gg", "ggplot") \%in\% class(pl$volcano()$FDR))
 }
 \seealso{
@@ -34,9 +34,9 @@ Other modelling:
   \describe{
     \item{\code{contrast_result}}{data.frame with the contrast computation results}
 
-    \item{\code{modelName}}{model name}
+    \item{\code{model_name}}{model name}
 
-    \item{\code{subject_id}}{subject id defualt 'Prey'}
+    \item{\code{feature_id}}{feature id column, default 'Prey'}
   }
   \if{html}{\out{</div>}}
 }
@@ -47,7 +47,7 @@ Other modelling:
     \item \href{#method-ContrastsSAINTexpress-get_contrast_sides}{\code{ContrastsSAINTexpress$get_contrast_sides()}}
     \item \href{#method-ContrastsSAINTexpress-get_linfct}{\code{ContrastsSAINTexpress$get_linfct()}}
     \item \href{#method-ContrastsSAINTexpress-get_contrasts}{\code{ContrastsSAINTexpress$get_contrasts()}}
-    \item \href{#method-ContrastsSAINTexpress-get_Plotter}{\code{ContrastsSAINTexpress$get_Plotter()}}
+    \item \href{#method-ContrastsSAINTexpress-get_plotter}{\code{ContrastsSAINTexpress$get_plotter()}}
     \item \href{#method-ContrastsSAINTexpress-to_wide}{\code{ContrastsSAINTexpress$to_wide()}}
     \item \href{#method-ContrastsSAINTexpress-get_rank}{\code{ContrastsSAINTexpress$get_rank()}}
     \item \href{#method-ContrastsSAINTexpress-get_ora}{\code{ContrastsSAINTexpress$get_ora()}}
@@ -60,6 +60,7 @@ Other modelling:
   <li><span class="pkg-link" data-pkg="prolfqua" data-topic="ContrastsInterface" data-id="contrast_summary_table"><a href='../../prolfqua/html/ContrastsInterface.html#method-ContrastsInterface-contrast_summary_table'><code>prolfqua::ContrastsInterface$contrast_summary_table()</code></a></span></li>
   <li><span class="pkg-link" data-pkg="prolfqua" data-topic="ContrastsInterface" data-id="extra_artifacts"><a href='../../prolfqua/html/ContrastsInterface.html#method-ContrastsInterface-extra_artifacts'><code>prolfqua::ContrastsInterface$extra_artifacts()</code></a></span></li>
   <li><span class="pkg-link" data-pkg="prolfqua" data-topic="ContrastsInterface" data-id="filter_significant"><a href='../../prolfqua/html/ContrastsInterface.html#method-ContrastsInterface-filter_significant'><code>prolfqua::ContrastsInterface$filter_significant()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="prolfqua" data-topic="ContrastsInterface" data-id="get_Plotter"><a href='../../prolfqua/html/ContrastsInterface.html#method-ContrastsInterface-get_Plotter'><code>prolfqua::ContrastsInterface$get_Plotter()</code></a></span></li>
   <li><span class="pkg-link" data-pkg="prolfqua" data-topic="ContrastsInterface" data-id="get_config"><a href='../../prolfqua/html/ContrastsInterface.html#method-ContrastsInterface-get_config'><code>prolfqua::ContrastsInterface$get_config()</code></a></span></li>
   <li><span class="pkg-link" data-pkg="prolfqua" data-topic="ContrastsInterface" data-id="get_missing"><a href='../../prolfqua/html/ContrastsInterface.html#method-ContrastsInterface-get_missing'><code>prolfqua::ContrastsInterface$get_missing()</code></a></span></li>
 </ul>
@@ -73,8 +74,8 @@ Other modelling:
     \if{html}{\out{<div class="r">}}
     \preformatted{ContrastsSAINTexpress$new(
   contrastsdf,
-  subject_id = "Prey",
-  modelName = "ContrastSaint"
+  feature_id = "Prey",
+  model_name = "ContrastSaint"
 )}
     \if{html}{\out{</div>}}
   }
@@ -82,8 +83,8 @@ Other modelling:
     \if{html}{\out{<div class="arguments">}}
     \describe{
       \item{\code{contrastsdf}}{return value of \code{\link{runSaint}}}
-      \item{\code{subject_id}}{default "Prey"}
-      \item{\code{modelName}}{name of model}
+      \item{\code{feature_id}}{feature id column, default "Prey"}
+      \item{\code{model_name}}{name of model}
     }
     \if{html}{\out{</div>}}
   }
@@ -137,13 +138,13 @@ Other modelling:
 }
 
 \if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-ContrastsSAINTexpress-get_Plotter"></a>}}
-\if{latex}{\out{\hypertarget{method-ContrastsSAINTexpress-get_Plotter}{}}}
-\subsection{\code{ContrastsSAINTexpress$get_Plotter()}}{
+\if{html}{\out{<a id="method-ContrastsSAINTexpress-get_plotter"></a>}}
+\if{latex}{\out{\hypertarget{method-ContrastsSAINTexpress-get_plotter}{}}}
+\subsection{\code{ContrastsSAINTexpress$get_plotter()}}{
   get \code{\link[prolfqua]{ContrastsPlotter}}
   \subsection{Usage}{
     \if{html}{\out{<div class="r">}}
-    \preformatted{ContrastsSAINTexpress$get_Plotter(
+    \preformatted{ContrastsSAINTexpress$get_plotter(
   fc_threshold = 1,
   SaintScore = 0.75,
   bfdr_threshold = 0.1
@@ -205,7 +206,7 @@ effect size this backend reports}
     \if{html}{\out{</div>}}
   }
   \subsection{Returns}{
-    data.frame with subject id, contrast, and score columns.
+    data.frame with feature id, contrast, and score columns.
   }
 }
 

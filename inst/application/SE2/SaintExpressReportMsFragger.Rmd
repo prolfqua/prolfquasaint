@@ -67,10 +67,10 @@ DT::datatable(SEP$lfqdata_transformed$factors(),
 ## Peptide and Protein identification
 
 
-In total `r SEP$lfqdata_transformed$hierarchy_counts()[1]` proteins, with minimum of **`r SEP$nrPeptides`** peptides per protein, were identified and quantified using `r sp_string` across all samples (we will denote this as the protein abundance estimate from here on). Bar plot below shows the number of identified proteins per raw file.
+In total `r SEP$lfqdata_transformed$get_summariser()$hierarchy_counts()[1]` proteins, with minimum of **`r SEP$nrPeptides`** peptides per protein, were identified and quantified using `r sp_string` across all samples (we will denote this as the protein abundance estimate from here on). Bar plot below shows the number of identified proteins per raw file.
 
 ```{r nrPerSample, fig.cap="Number of identified proteins across raw files.", fig.with=10, fig.height=7}
-sum <- SEP$lfqdata_transformed$get_Summariser()
+sum <- SEP$lfqdata_transformed$get_summariser()
 
 sum$plot_hierarchy_counts_sample()
 
@@ -83,9 +83,9 @@ The density plot (Figure \@ref(fig:violinPlot)) displays the protein abundance d
 (ref:violinPlot) Protein abundance distribution. The dots represent the median log2-transformed abundance value per raw file. The overall density distribution is shown as a rotated kernel density plot.
 
 ```{r violinPlot, fig.cap="(ref:violinPlot)", fig.with=10, fig.height=7}
-pl <- SEP$lfqdata_transformed$get_Plotter()
+pl <- SEP$lfqdata_transformed$get_plotter()
 pl$intensity_distribution_density()
-hm <- SEP$lfqdata_transformed$get_Plotter()$heatmap()
+hm <- SEP$lfqdata_transformed$get_plotter()$heatmap()
 
 ```
 
@@ -103,7 +103,7 @@ We use principal component analysis (PCA) to transform the high dimensional spac
 (ref:pca)  Plot of first and second principal component (PC1 and PC2) of principal component analysis (PCA). $\log_2$ transformed `r sp_string` are used as input.
 
 ```{r pca, fig.cap = "(ref:pca)" , fig.width=7, fig.height=7 }
-SEP$lfqdata_transformed$get_Plotter()$pca_plotly()
+SEP$lfqdata_transformed$get_plotter()$pca_plotly()
 ```
 
 
@@ -167,9 +167,10 @@ xd <- prolfqua::volcano_plotly(
   effect = "log2_EFCs",
   significance = "BFDR",
   contrast = "Bait",
+  feature_id = "Prey",
   xintercept =  log2(SEP$FCthreshold),
   yintercept = SEP$FDRthreshold,
-  title_size = 10, group = "Choose protein")
+  title_size = 10, crosstalk_group = "Choose protein")
 
 xd <- lapply(xd, plotly::highlight , off = "plotly_doubleclick")
 nrow <- ceiling(length(xd) / 4)
@@ -223,7 +224,7 @@ if (isSig) {cat("The protein abundance heatmap (Figure \\@ref(fig:heatsig)) show
 
 ```{r aChunkNamePLEASE}
 sigsub <- SEP$lfqdata_transformed$get_subset(data.frame(protein_Id = SEP$sig$Prey))
-rs <- sigsub$get_Plotter()$raster(rownames = FALSE)
+rs <- sigsub$get_plotter()$raster(rownames = FALSE)
 
 ```
 

@@ -64,6 +64,8 @@ test_that(".onLoad registers the saint facade", {
   expect_equal(entry$package, "prolfquasaint")
   expect_equal(entry$needs, "aggregated")
   expect_true(entry$needs_saint_annotation)
+  # SAINT models spectral counts or intensities, so the log-scale check does not apply
+  expect_false(entry$needs_log)
 })
 
 test_that("ContrastsSAINTFacade runs end-to-end via the R engine", {

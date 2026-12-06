@@ -66,12 +66,12 @@ ContrastsSAINTFacade <- R6::R6Class(
       spc = FALSE,
       engine = "r"
     ) {
-      subject_id <- lfqdata$subject_id()
+      feature_id <- lfqdata$feature_id()
       hierarchy_keys <- lfqdata$hierarchy_keys()
-      if (!identical(subject_id, hierarchy_keys)) {
+      if (!identical(feature_id, hierarchy_keys)) {
         stop(
           "ContrastsSAINTFacade requires aggregated LFQData. ",
-          "`lfqdata$subject_id()` must equal `lfqdata$hierarchy_keys()`.",
+          "`lfqdata$feature_id()` must equal `lfqdata$hierarchy_keys()`.",
           call. = FALSE
         )
       }
@@ -125,7 +125,7 @@ ContrastsSAINTFacade <- R6::R6Class(
       self$protein_id <- prepared$protein_id
       self$contrast <- ContrastsSAINTexpress$new(
         saint_result$list,
-        subject_id = prepared$protein_id
+        feature_id = prepared$protein_id
       )
       self$config <- self$contrast$get_config()
     },
@@ -141,8 +141,8 @@ ContrastsSAINTFacade <- R6::R6Class(
       res
     },
     #' @description plotter for SAINT contrasts (delegates)
-    #' @param ... passed to \code{ContrastsSAINTexpress$get_Plotter}
-    get_Plotter = function(...) self$contrast$get_Plotter(...),
+    #' @param ... passed to \code{ContrastsSAINTexpress$get_plotter}
+    get_plotter = function(...) self$contrast$get_plotter(...),
     #' @description wide format (delegates)
     #' @param ... passed to \code{ContrastsSAINTexpress$to_wide}
     to_wide = function(...) self$contrast$to_wide(...),
@@ -150,12 +150,12 @@ ContrastsSAINTFacade <- R6::R6Class(
     #' @return data.frame with hierarchy and bait columns
     get_missing = function() {
       protein_id <- self$protein_id
-      all_subjects <- dplyr::distinct(
+      all_features <- dplyr::distinct(
         self$.lfqdata$data_long()[, protein_id, drop = FALSE]
       )
       contrast_sides <- self$contrast$get_contrast_sides()
       baits <- unique(contrast_sides$group_1)
-      expected <- tidyr::crossing(all_subjects, Bait = baits)
+      expected <- tidyr::crossing(all_features, Bait = baits)
       estimated <- dplyr::distinct(
         self$contrast$contrast_result[, c(protein_id, "Bait"), drop = FALSE]
       )
