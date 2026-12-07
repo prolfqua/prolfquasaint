@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">prolfquasaint</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.99.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.99.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -36,6 +36,14 @@
       <small>Source: <a href="https://github.com/prolfqua/prolfquasaint/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.99.1" id="prolfquasaint-0991">prolfquasaint 0.99.1<a class="anchor" aria-label="anchor" href="#prolfquasaint-0991"></a></h2>
+<ul><li>Requires prolfqua &gt;= 1.11.0 and follows its naming: <code>ContrastsSAINTexpress</code> results have the columns <code>model_name</code> and <code>avg_abundance</code> (were <code>modelName</code>, <code>avgAbd</code>); <code>ContrastsSAINTexpress$new()</code> takes <code>feature_id</code> and <code>model_name</code> (were <code>subject_id</code>, <code>modelName</code>), with fields of the same names; the plot getter is <code>get_plotter()</code> (was <code>get_Plotter()</code>).</li>
+<li>The <code>saint</code> method registers with <code>needs_log = FALSE</code>, so <code>build_contrast_analysis(method = "saint")</code> accepts untransformed intensities and spectral counts.</li>
+<li>
+<code>ContrastsSAINTexpress$to_wide()</code> no longer calls the deprecated <code><a href="https://fgcz.github.io/prolfqua/reference/pivot_model_contrasts_to_wide.html" class="external-link">prolfqua::pivot_model_contrasts_to_wide()</a></code>; its output is unchanged.</li>
+<li>The SAINTexpress report uses the lowercase <code>LFQData</code> getters and passes <code>feature_id = "Prey"</code> to <code>volcano_plotly()</code>, whose defaults now follow prolfqua contrast tables.</li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.99.0" id="prolfquasaint-0990">prolfquasaint 0.99.0<a class="anchor" aria-label="anchor" href="#prolfquasaint-0990"></a></h2>
 <ul><li><p>Requires prolfqua &gt;= 1.10.0. <code><a href="../reference/transform_force.html">transform_force()</a></code> uses <code><a href="https://fgcz.github.io/prolfqua/reference/transform_response.html" class="external-link">prolfqua::transform_response()</a></code>; the SAINTexpress report scripts log2-transform with <code><a href="https://fgcz.github.io/prolfqua/reference/transform_lfqdata.html" class="external-link">prolfqua::transform_lfqdata()</a></code>.</p></li>

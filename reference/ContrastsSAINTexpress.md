@@ -25,13 +25,13 @@ Other modelling:
 
   data.frame with the contrast computation results
 
-- `modelName`:
+- `model_name`:
 
   model name
 
-- `subject_id`:
+- `feature_id`:
 
-  subject id defualt 'Prey'
+  feature id column, default 'Prey'
 
 ## Methods
 
@@ -45,7 +45,7 @@ Other modelling:
 
 - [`ContrastsSAINTexpress$get_contrasts()`](#method-ContrastsSAINTexpress-get_contrasts)
 
-- [`ContrastsSAINTexpress$get_Plotter()`](#method-ContrastsSAINTexpress-get_Plotter)
+- [`ContrastsSAINTexpress$get_plotter()`](#method-ContrastsSAINTexpress-get_plotter)
 
 - [`ContrastsSAINTexpress$to_wide()`](#method-ContrastsSAINTexpress-to_wide)
 
@@ -61,6 +61,7 @@ Inherited methods
 - [`prolfqua::ContrastsInterface$contrast_summary_table()`](https://prolfqua.github.io/prolfqua/html/ContrastsInterface.html#method-ContrastsInterface-contrast_summary_table)
 - [`prolfqua::ContrastsInterface$extra_artifacts()`](https://prolfqua.github.io/prolfqua/html/ContrastsInterface.html#method-ContrastsInterface-extra_artifacts)
 - [`prolfqua::ContrastsInterface$filter_significant()`](https://prolfqua.github.io/prolfqua/html/ContrastsInterface.html#method-ContrastsInterface-filter_significant)
+- [`prolfqua::ContrastsInterface$get_Plotter()`](https://prolfqua.github.io/prolfqua/html/ContrastsInterface.html#method-ContrastsInterface-get_Plotter)
 - [`prolfqua::ContrastsInterface$get_config()`](https://prolfqua.github.io/prolfqua/html/ContrastsInterface.html#method-ContrastsInterface-get_config)
 - [`prolfqua::ContrastsInterface$get_missing()`](https://prolfqua.github.io/prolfqua/html/ContrastsInterface.html#method-ContrastsInterface-get_missing)
 
@@ -74,8 +75,8 @@ initialize
 
     ContrastsSAINTexpress$new(
       contrastsdf,
-      subject_id = "Prey",
-      modelName = "ContrastSaint"
+      feature_id = "Prey",
+      model_name = "ContrastSaint"
     )
 
 #### Arguments
@@ -85,11 +86,11 @@ initialize
   return value of
   [`runSaint`](https://prolfqua.github.io/prolfquasaint/reference/saintExpress.md)
 
-- `subject_id`:
+- `feature_id`:
 
-  default "Prey"
+  feature id column, default "Prey"
 
-- `modelName`:
+- `model_name`:
 
   name of model
 
@@ -139,14 +140,14 @@ get contrasts
 
 ------------------------------------------------------------------------
 
-### `ContrastsSAINTexpress$get_Plotter()`
+### `ContrastsSAINTexpress$get_plotter()`
 
 get
 [`ContrastsPlotter`](https://fgcz.github.io/prolfqua/reference/ContrastsPlotter.html)
 
 #### Usage
 
-    ContrastsSAINTexpress$get_Plotter(
+    ContrastsSAINTexpress$get_plotter(
       fc_threshold = 1,
       SaintScore = 0.75,
       bfdr_threshold = 0.1
@@ -209,7 +210,7 @@ get signed rank-list input table for enrichment tools.
 
 #### Returns
 
-data.frame with subject id, contrast, and score columns.
+data.frame with feature id, contrast, and score columns.
 
 ------------------------------------------------------------------------
 
@@ -274,6 +275,6 @@ cse$get_contrast_sides()
 stopifnot(dim(cse$get_contrasts()) == c(236,8))
 cse$get_linfct()
 #> NULL
-pl <- cse$get_Plotter()
+pl <- cse$get_plotter()
 stopifnot(c("gg", "ggplot") %in% class(pl$volcano()$FDR))
 ```

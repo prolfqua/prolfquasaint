@@ -1,5 +1,23 @@
 # Changelog
 
+## prolfquasaint 0.99.1
+
+- Requires prolfqua \>= 1.11.0 and follows its naming:
+  `ContrastsSAINTexpress` results have the columns `model_name` and
+  `avg_abundance` (were `modelName`, `avgAbd`);
+  `ContrastsSAINTexpress$new()` takes `feature_id` and `model_name`
+  (were `subject_id`, `modelName`), with fields of the same names; the
+  plot getter is `get_plotter()` (was `get_Plotter()`).
+- The `saint` method registers with `needs_log = FALSE`, so
+  `build_contrast_analysis(method = "saint")` accepts untransformed
+  intensities and spectral counts.
+- `ContrastsSAINTexpress$to_wide()` no longer calls the deprecated
+  [`prolfqua::pivot_model_contrasts_to_wide()`](https://fgcz.github.io/prolfqua/reference/pivot_model_contrasts_to_wide.html);
+  its output is unchanged.
+- The SAINTexpress report uses the lowercase `LFQData` getters and
+  passes `feature_id = "Prey"` to `volcano_plotly()`, whose defaults now
+  follow prolfqua contrast tables.
+
 ## prolfquasaint 0.99.0
 
 - Requires prolfqua \>= 1.10.0.

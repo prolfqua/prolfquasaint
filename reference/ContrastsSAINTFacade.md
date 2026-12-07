@@ -72,7 +72,7 @@ Other modelling:
 
 - [`ContrastsSAINTFacade$get_contrasts()`](#method-ContrastsSAINTFacade-get_contrasts)
 
-- [`ContrastsSAINTFacade$get_Plotter()`](#method-ContrastsSAINTFacade-get_Plotter)
+- [`ContrastsSAINTFacade$get_plotter()`](#method-ContrastsSAINTFacade-get_plotter)
 
 - [`ContrastsSAINTFacade$to_wide()`](#method-ContrastsSAINTFacade-to_wide)
 
@@ -91,6 +91,7 @@ Inherited methods
 - [`prolfqua::ContrastsInterface$column_description()`](https://prolfqua.github.io/prolfqua/html/ContrastsInterface.html#method-ContrastsInterface-column_description)
 - [`prolfqua::ContrastsInterface$contrast_summary_table()`](https://prolfqua.github.io/prolfqua/html/ContrastsInterface.html#method-ContrastsInterface-contrast_summary_table)
 - [`prolfqua::ContrastsInterface$filter_significant()`](https://prolfqua.github.io/prolfqua/html/ContrastsInterface.html#method-ContrastsInterface-filter_significant)
+- [`prolfqua::ContrastsInterface$get_Plotter()`](https://prolfqua.github.io/prolfqua/html/ContrastsInterface.html#method-ContrastsInterface-get_Plotter)
 - [`prolfqua::ContrastsInterface$get_config()`](https://prolfqua.github.io/prolfqua/html/ContrastsInterface.html#method-ContrastsInterface-get_config)
 - [`prolfqua::ContrastsInterface$get_contrast_sides()`](https://prolfqua.github.io/prolfqua/html/ContrastsInterface.html#method-ContrastsInterface-get_contrast_sides)
 
@@ -164,19 +165,19 @@ adds a `facade` column matching the lm/limma facade convention.
 
 ------------------------------------------------------------------------
 
-### `ContrastsSAINTFacade$get_Plotter()`
+### `ContrastsSAINTFacade$get_plotter()`
 
 plotter for SAINT contrasts (delegates)
 
 #### Usage
 
-    ContrastsSAINTFacade$get_Plotter(...)
+    ContrastsSAINTFacade$get_plotter(...)
 
 #### Arguments
 
 - `...`:
 
-  passed to `ContrastsSAINTexpress$get_Plotter`
+  passed to `ContrastsSAINTexpress$get_plotter`
 
 ------------------------------------------------------------------------
 
@@ -296,7 +297,7 @@ ContrastsSAINTFacade
 #>     .row_annot: NULL
 #>     initialize: function (lfqdata, modelstr = NULL, contrasts = NULL, row_annot = NULL, 
 #>     get_contrasts: function (...) 
-#>     get_Plotter: function (...) 
+#>     get_plotter: function (...) 
 #>     to_wide: function (...) 
 #>     get_missing: function () 
 #>     get_ora: function (up = TRUE, FDR_threshold = 0.05, diff_threshold = 1) 
