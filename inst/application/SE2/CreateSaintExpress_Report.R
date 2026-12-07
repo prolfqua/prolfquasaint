@@ -108,10 +108,8 @@ if (REPORTDATA$spc) {
 config <- ata$clone(deep = TRUE)
 config$factors
 
-sdata <- prolfqua::setup_analysis(pdata, config)
-
-lfqdata <- prolfqua::LFQData$new(sdata, config)
-lfqdata$remove_small_intensities(threshold = 0.1)
+lfqdata <- prolfqua::build_lfqdata(pdata, config)
+lfqdata <- lfqdata$remove_small_intensities(threshold = 0.1)
 
 
 # remove rev and contaminant sequences

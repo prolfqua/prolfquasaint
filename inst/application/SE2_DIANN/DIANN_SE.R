@@ -75,10 +75,8 @@ peptide <- res$msdata
 # Preprocess data - aggregate proteins.
 config <- atable$clone(deep = TRUE)
 
-adata <- prolfqua::setup_analysis(peptide, config)
-
-lfqdata <- prolfqua::LFQData$new(adata, config)
-lfqdata$remove_small_intensities()
+lfqdata <- prolfqua::build_lfqdata(peptide, config)
+lfqdata <- lfqdata$remove_small_intensities()
 
 prot_annot <- prolfquapp::build_protein_annot(
   lfqdata,

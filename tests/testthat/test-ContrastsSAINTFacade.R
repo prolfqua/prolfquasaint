@@ -98,7 +98,7 @@ test_that("ContrastsSAINTFacade runs end-to-end via the R engine", {
   istar$config$factor_depth <- 1
 
   lfq <- prolfqua::LFQData$new(istar$data, istar$config)
-  lfq$rename_response("abundance")
+  lfq <- lfq$rename_response("abundance")
 
   row_annot <- dplyr::distinct(
     lfq$data_long()[, lfq$hierarchy_keys(), drop = FALSE]
