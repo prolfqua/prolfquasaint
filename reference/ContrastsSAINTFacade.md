@@ -94,6 +94,7 @@ Inherited methods
 - [`prolfqua::ContrastsInterface$get_Plotter()`](https://prolfqua.github.io/prolfqua/html/ContrastsInterface.html#method-ContrastsInterface-get_Plotter)
 - [`prolfqua::ContrastsInterface$get_config()`](https://prolfqua.github.io/prolfqua/html/ContrastsInterface.html#method-ContrastsInterface-get_config)
 - [`prolfqua::ContrastsInterface$get_contrast_sides()`](https://prolfqua.github.io/prolfqua/html/ContrastsInterface.html#method-ContrastsInterface-get_contrast_sides)
+- [`prolfqua::ContrastsInterface$get_record()`](https://prolfqua.github.io/prolfqua/html/ContrastsInterface.html#method-ContrastsInterface-get_record)
 
 ------------------------------------------------------------------------
 

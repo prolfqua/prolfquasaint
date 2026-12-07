@@ -1,5 +1,13 @@
 # Changelog
 
+## prolfquasaint 0.99.2
+
+- Requires prolfqua \>= 1.12.0: the SAINTexpress application scripts
+  build their data with
+  [`prolfqua::build_lfqdata()`](https://fgcz.github.io/prolfqua/reference/build_lfqdata.html)
+  and keep the results of `remove_small_intensities()` and
+  `rename_response()`, which now return a new object.
+
 ## prolfquasaint 0.99.1
 
 - Requires prolfqua \>= 1.11.0 and follows its naming:
