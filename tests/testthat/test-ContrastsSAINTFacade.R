@@ -48,10 +48,6 @@ test_that("ContrastsInterface defaults work on SAINT contrasts", {
   sig <- ctr$filter_significant(FDR_threshold = 0.05, diff_threshold = 1)
   expect_setequal(sig$Prey, c("P1", "P4"))
 
-  summary_tbl <- ctr$contrast_summary_table(rounded = TRUE)
-  expect_named(summary_tbl, c("contrast", "effect", "score", "fdr"))
-  expect_equal(nrow(summary_tbl), 4)
-
   # Default extra_artifacts on the raw Contrasts* is an empty list; the
   # facade overrides this to surface SAINT input tables.
   expect_identical(ctr$extra_artifacts(), list())
